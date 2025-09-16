@@ -1,0 +1,77 @@
+{
+  "business_info": {
+    "name": "Bella Vista Salon & Spa",
+    "address": "123 Main Street, Downtown",
+    "phone": "(555) 123-4567",
+    "website": "www.bellavistasalon.com",
+    "hours": {
+      "monday": "9:00 AM - 7:00 PM",
+      "tuesday": "9:00 AM - 7:00 PM",
+      "wednesday": "9:00 AM - 7:00 PM",
+      "thursday": "9:00 AM - 7:00 PM",
+      "friday": "9:00 AM - 7:00 PM",
+      "saturday": "9:00 AM - 5:00 PM",
+      "sunday": "10:00 AM - 4:00 PM"
+    }
+  },
+  "services": {
+    "hair": {
+      "haircut": {
+        "basic": "$45",
+        "with_styling": "$65",
+        "description": "Professional haircut and styling"
+      },
+      "coloring": {
+        "basic": "$80",
+        "premium": "$120",
+        "highlights": "$100-180",
+        "description": "Professional hair coloring services"
+      }
+    },
+    "nails": {
+      "manicure": {
+        "basic": "$35",
+        "premium": "$55",
+        "description": "Professional nail care and polish"
+      },
+      "pedicure": {
+        "basic": "$45",
+        "premium": "$65",
+        "description": "Professional foot care and polish"
+      }
+    },
+    "spa": {
+      "facial": {
+        "basic": "$80",
+        "premium": "$120",
+        "description": "Rejuvenating facial treatments"
+      },
+      "massage": {
+        "30min": "$100",
+        "60min": "$150",
+        "description": "Relaxing massage therapy"
+      },
+      "waxing": {
+        "eyebrows": "$25",
+        "full_leg": "$75",
+        "description": "Professional hair removal services"
+      }
+    }
+  },
+  "policies": {
+    "appointments": "Appointments are recommended for all services. Walk-ins welcome when available.",
+    "cancellation": "24-hour notice required to avoid cancellation charges.",
+    "discounts": {
+      "senior": "10% off on Tuesdays for seniors (65+)",
+      "student": "15% off on Thursdays with valid student ID"
+    },
+    "payment": "We accept cash, credit cards, and digital payments."
+  },
+  "common_questions": {
+    "hours": "We're open Monday-Friday 9AM-7PM, Saturday 9AM-5PM, and Sunday 10AM-4PM.",
+    "location": "We're located at 123 Main Street in Downtown, easily accessible by car and public transportation.",
+    "booking": "You can book online at www.bellavistasalon.com or call us at (555) 123-4567.",
+    "walk_ins": "Yes, we welcome walk-ins for basic services when we have availability, especially on weekdays.",
+    "parking": "Street parking is available, and we're just a few blocks from the main shopping district."
+  }
+}

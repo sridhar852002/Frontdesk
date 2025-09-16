@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Dashboard - AI Receptionist</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="/static/ai.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="ai-container">
+        <!-- Header -->
+        <header class="ai-header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-robot"></i>
+                    <h1>AI Agent Dashboard</h1>
+                </div>
+                <div class="ai-status">
+                    <div class="status-indicator" id="aiStatusIndicator">
+                        <div class="status-dot"></div>
+                        <span id="aiStatusText">Active</span>
+                    </div>
+                    <div class="model-info">
+                        <span id="currentModel">llama-3.1-70b-versatile</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="ai-main">
+            <!-- Status Overview -->
+            <section class="status-overview">
+                <div class="status-cards">
+                    <div class="status-card">
+                        <div class="card-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3 id="activeCalls">0</h3>
+                            <p>Active Calls</p>
+                        </div>
+                    </div>
+                    
+                    <div class="status-card">
+                        <div class="card-icon">
+                            <i class="fas fa-question-circle"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3 id="pendingRequests">0</h3>
+                            <p>Pending Requests</p>
+                        </div>
+                    </div>
+                    
+                    <div class="status-card">
+                        <div class="card-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3 id="knowledgeEntries">0</h3>
+                            <p>Knowledge Entries</p>
+                        </div>
+                    </div>
+                    
+                    <div class="status-card">
+                        <div class="card-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3 id="confidenceScore">0%</h3>
+                            <p>Avg Confidence</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Active Calls -->
+            <section class="active-calls">
+                <div class="section-header">
+                    <h2><i class="fas fa-phone"></i> Active Calls</h2>
+                    <button id="refreshCallsBtn" class="btn btn-secondary">
+                        <i class="fas fa-sync-alt"></i> Refresh
+                    </button>
+                </div>
+                
+                <div class="calls-list" id="callsList">
+                    <!-- Active calls will be loaded here -->
+                </div>
+            </section>
+
+            <!-- AI Performance -->
+            <section class="ai-performance">
+                <div class="section-header">
+                    <h2><i class="fas fa-chart-bar"></i> AI Performance</h2>
+                    <div class="performance-controls">
+                        <select id="timeRange">
+                            <option value="1">Last Hour</option>
+                            <option value="24">Last 24 Hours</option>
+                            <option value="168" selected>Last Week</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="performance-metrics">
+                    <div class="metric-card">
+                        <h4>Response Time</h4>
+                        <div class="metric-value" id="avgResponseTime">0.0s</div>
+                        <div class="metric-trend" id="responseTimeTrend">↗ +5%</div>
+                    </div>
+                    
+                    <div class="metric-card">
+                        <h4>Escalation Rate</h4>
+                        <div class="metric-value" id="escalationRate">0%</div>
+                        <div class="metric-trend" id="escalationTrend">↘ -2%</div>
+                    </div>
+                    
+                    <div class="metric-card">
+                        <h4>Success Rate</h4>
+                        <div class="metric-value" id="successRate">0%</div>
+                        <div class="metric-trend" id="successTrend">↗ +3%</div>
+                    </div>
+                    
+                    <div class="metric-card">
+                        <h4>Learning Progress</h4>
+                        <div class="metric-value" id="learningProgress">0</div>
+                        <div class="metric-trend" id="learningTrend">↗ +2 today</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Knowledge Base -->
+            <section class="knowledge-base">
+                <div class="section-header">
+                    <h2><i class="fas fa-database"></i> Knowledge Base</h2>
+                    <div class="knowledge-controls">
+                        <input type="text" id="knowledgeSearch" placeholder="Search knowledge base...">
+                        <button id="addKnowledgeBtn" class="btn btn-primary">
+                            <i class="fas fa-plus"></i> Add Knowledge
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="knowledge-stats">
+                    <div class="stat-item">
+                        <span class="stat-number" id="totalKnowledge">0</span>
+                        <span class="stat-label">Total Entries</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" id="activeKnowledge">0</span>
+                        <span class="stat-label">Active</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" id="mostUsedCategory">-</span>
+                        <span class="stat-label">Top Category</span>
+                    </div>
+                </div>
+                
+                <div class="knowledge-list" id="knowledgeList">
+                    <!-- Knowledge entries will be loaded here -->
+                </div>
+            </section>
+
+            <!-- Recent Learning -->
+            <section class="recent-learning">
+                <div class="section-header">
+                    <h2><i class="fas fa-graduation-cap"></i> Recent Learning</h2>
+                    <button id="refreshLearningBtn" class="btn btn-secondary">
+                        <i class="fas fa-sync-alt"></i> Refresh
+                    </button>
+                </div>
+                
+                <div class="learning-list" id="learningList">
+                    <!-- Recent learning entries will be loaded here -->
+                </div>
+            </section>
+        </main>
+
+        <!-- Add Knowledge Modal -->
+        <div id="addKnowledgeModal" class="modal hidden">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Add Knowledge Entry</h3>
+                    <button id="closeKnowledgeModalBtn" class="btn btn-secondary">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="knowledgeQuestion">Question Pattern:</label>
+                        <input type="text" id="knowledgeQuestion" placeholder="e.g., 'hours', 'pricing', 'availability'">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="knowledgeAnswer">Answer:</label>
+                        <textarea id="knowledgeAnswer" placeholder="Enter the answer for this question pattern..."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="knowledgeCategory">Category:</label>
+                        <select id="knowledgeCategory">
+                            <option value="general">General</option>
+                            <option value="pricing">Pricing</option>
+                            <option value="hours">Hours</option>
+                            <option value="services">Services</option>
+                            <option value="availability">Availability</option>
+                            <option value="location">Location</option>
+                            <option value="policies">Policies</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="modal-footer">
+                    <button id="saveKnowledgeBtn" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Save Knowledge
+                    </button>
+                    <button id="cancelKnowledgeBtn" class="btn btn-secondary">Cancel</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- System Alerts -->
+        <div id="systemAlerts" class="system-alerts">
+            <!-- Alerts will be added here -->
+        </div>
+    </div>
+
+    <script src="/static/ai.js"></script>
+</body>
+</html>

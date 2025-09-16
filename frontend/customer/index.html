@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bella Vista Salon - AI Receptionist</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-cut"></i>
+                <h1>Bella Vista Salon & Spa</h1>
+            </div>
+            <p class="tagline">Premium Beauty Services</p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Call Interface -->
+            <div id="callInterface" class="call-interface">
+                <!-- Phone Input -->
+                <div id="phoneInput" class="phone-input-section">
+                    <h2>Call Our AI Receptionist</h2>
+                    <p>Get instant answers about our services, hours, and availability</p>
+                    
+                    <div class="input-group">
+                        <input type="tel" id="phoneNumber" placeholder="Enter your phone number" maxlength="15">
+                        <input type="text" id="customerName" placeholder="Your name (optional)">
+                        <button id="startCallBtn" class="btn btn-primary">
+                            <i class="fas fa-phone"></i>
+                            Start Call
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Call Status -->
+                <div id="callStatus" class="call-status hidden">
+                    <div class="status-indicator">
+                        <div class="status-icon">
+                            <i class="fas fa-phone-slash" id="statusIcon"></i>
+                        </div>
+                        <div class="status-text">
+                            <h3 id="statusTitle">Connecting...</h3>
+                            <p id="statusMessage">Please wait while we connect you to our AI receptionist</p>
+                        </div>
+                    </div>
+                    
+                    <div class="call-controls">
+                        <button id="endCallBtn" class="btn btn-danger">
+                            <i class="fas fa-phone-slash"></i>
+                            End Call
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Conversation -->
+                <div id="conversation" class="conversation hidden">
+                    <div class="conversation-header">
+                        <h3>Conversation with AI Receptionist</h3>
+                        <div class="call-info">
+                            <span id="callDuration">00:00</span>
+                            <span class="status-badge" id="connectionStatus">Connected</span>
+                        </div>
+                    </div>
+                    
+                    <div class="messages" id="messages">
+                        <!-- Messages will be added here -->
+                    </div>
+                    
+                    <div class="message-input">
+                        <input type="text" id="messageInput" placeholder="Type your message..." disabled>
+                        <button id="sendMessageBtn" class="btn btn-primary" disabled>
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Escalation Notice -->
+                <div id="escalationNotice" class="escalation-notice hidden">
+                    <div class="notice-content">
+                        <i class="fas fa-user-tie"></i>
+                        <h3>Connecting to Supervisor</h3>
+                        <p>Our AI receptionist is getting help from a human supervisor. You'll receive a response shortly.</p>
+                        <div class="escalation-details">
+                            <span id="escalationTime">Just now</span>
+                            <span id="escalationId" class="request-id"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Follow-up Message -->
+                <div id="followUpMessage" class="follow-up-message hidden">
+                    <div class="message-content">
+                        <i class="fas fa-reply"></i>
+                        <h3>Response from Supervisor</h3>
+                        <p id="supervisorResponse"></p>
+                        <div class="response-actions">
+                            <button id="rateResponseBtn" class="btn btn-secondary">Rate Response</button>
+                            <button id="newCallBtn" class="btn btn-primary">New Call</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Business Info -->
+            <div class="business-info">
+                <h3>About Bella Vista Salon</h3>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <strong>Hours</strong>
+                            <p>Mon-Fri: 9AM-7PM<br>Sat: 9AM-5PM<br>Sun: 10AM-4PM</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <strong>Location</strong>
+                            <p>123 Main Street<br>Downtown</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <strong>Phone</strong>
+                            <p>(555) 123-4567</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-globe"></i>
+                        <div>
+                            <strong>Website</strong>
+                            <p>www.bellavistasalon.com</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2025 Bella Vista Salon & Spa. All rights reserved.</p>
+            <p>Powered by AI Receptionist Technology</p>
+        </footer>
+    </div>
+
+    <!-- Rating Modal -->
+    <div id="ratingModal" class="modal hidden">
+        <div class="modal-content">
+            <h3>Rate Your Experience</h3>
+            <p>How satisfied were you with the AI receptionist's help?</p>
+            <div class="rating-stars">
+                <i class="fas fa-star" data-rating="1"></i>
+                <i class="fas fa-star" data-rating="2"></i>
+                <i class="fas fa-star" data-rating="3"></i>
+                <i class="fas fa-star" data-rating="4"></i>
+                <i class="fas fa-star" data-rating="5"></i>
+            </div>
+            <textarea id="feedbackText" placeholder="Additional feedback (optional)"></textarea>
+            <div class="modal-actions">
+                <button id="submitRatingBtn" class="btn btn-primary">Submit</button>
+                <button id="cancelRatingBtn" class="btn btn-secondary">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/customer.js"></script>
+</body>
+</html>

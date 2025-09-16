@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Supervisor Dashboard - AI Receptionist</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="/static/supervisor.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="supervisor-container">
+        <!-- Header -->
+        <header class="supervisor-header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-user-tie"></i>
+                    <h1>Supervisor Dashboard</h1>
+                </div>
+                <div class="header-stats">
+                    <div class="stat-item">
+                        <span class="stat-number" id="pendingCount">0</span>
+                        <span class="stat-label">Pending</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" id="resolvedToday">0</span>
+                        <span class="stat-label">Resolved Today</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" id="avgResponseTime">0m</span>
+                        <span class="stat-label">Avg Response</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="supervisor-main">
+            <!-- Request Queue -->
+            <section class="request-queue">
+                <div class="section-header">
+                    <h2><i class="fas fa-list"></i> Help Request Queue</h2>
+                    <div class="queue-controls">
+                        <button id="refreshQueueBtn" class="btn btn-secondary">
+                            <i class="fas fa-sync-alt"></i> Refresh
+                        </button>
+                        <select id="priorityFilter">
+                            <option value="">All Priorities</option>
+                            <option value="1">Normal</option>
+                            <option value="2">High</option>
+                            <option value="3">Urgent</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="queue-list" id="queueList">
+                    <!-- Requests will be loaded here -->
+                </div>
+            </section>
+
+            <!-- Request Details -->
+            <section class="request-details" id="requestDetails">
+                <div class="details-header">
+                    <h3>Request Details</h3>
+                    <button id="closeDetailsBtn" class="btn btn-secondary">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                
+                <div class="details-content" id="detailsContent">
+                    <p class="no-selection">Select a request from the queue to view details</p>
+                </div>
+            </section>
+        </main>
+
+        <!-- Response Modal -->
+        <div id="responseModal" class="modal hidden">
+            <div class="modal-content response-modal">
+                <div class="modal-header">
+                    <h3>Respond to Request</h3>
+                    <button id="closeResponseModalBtn" class="btn btn-secondary">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                
+                <div class="modal-body">
+                    <div class="request-info">
+                        <h4 id="modalRequestQuestion"></h4>
+                        <p class="request-meta">
+                            <span id="modalRequestCustomer"></span> • 
+                            <span id="modalRequestTime"></span>
+                        </p>
+                    </div>
+                    
+                    <div class="response-form">
+                        <label for="supervisorResponse">Your Response:</label>
+                        <textarea id="supervisorResponse" placeholder="Type your response to the customer..."></textarea>
+                        
+                        <div class="response-templates">
+                            <label>Quick Templates:</label>
+                            <div class="template-buttons">
+                                <button class="template-btn" data-template="pricing">Pricing Information</button>
+                                <button class="template-btn" data-template="hours">Business Hours</button>
+                                <button class="template-btn" data-template="availability">Availability</button>
+                                <button class="template-btn" data-template="location">Location</button>
+                                <button class="template-btn" data-template="policies">Policies</button>
+                            </div>
+                        </div>
+                        
+                        <div class="response-quality">
+                            <label>Response Quality (1-5):</label>
+                            <div class="quality-stars">
+                                <i class="fas fa-star" data-quality="1"></i>
+                                <i class="fas fa-star" data-quality="2"></i>
+                                <i class="fas fa-star" data-quality="3"></i>
+                                <i class="fas fa-star" data-quality="4"></i>
+                                <i class="fas fa-star" data-quality="5"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="modal-footer">
+                    <button id="submitResponseBtn" class="btn btn-primary">
+                        <i class="fas fa-paper-plane"></i> Send Response
+                    </button>
+                    <button id="cancelResponseBtn" class="btn btn-secondary">Cancel</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Analytics Modal -->
+        <div id="analyticsModal" class="modal hidden">
+            <div class="modal-content analytics-modal">
+                <div class="modal-header">
+                    <h3>Performance Analytics</h3>
+                    <button id="closeAnalyticsModalBtn" class="btn btn-secondary">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                
+                <div class="modal-body">
+                    <div class="analytics-grid">
+                        <div class="analytics-card">
+                            <h4>Today's Performance</h4>
+                            <div class="metric">
+                                <span class="metric-value" id="todayRequests">0</span>
+                                <span class="metric-label">Total Requests</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-value" id="todayResolved">0</span>
+                                <span class="metric-label">Resolved</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-value" id="todaySatisfaction">0%</span>
+                                <span class="metric-label">Satisfaction</span>
+                            </div>
+                        </div>
+                        
+                        <div class="analytics-card">
+                            <h4>Response Times</h4>
+                            <div class="metric">
+                                <span class="metric-value" id="avgResponse">0m</span>
+                                <span class="metric-label">Average</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-value" id="fastestResponse">0m</span>
+                                <span class="metric-label">Fastest</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-value" id="slowestResponse">0m</span>
+                                <span class="metric-label">Slowest</span>
+                            </div>
+                        </div>
+                        
+                        <div class="analytics-card">
+                            <h4>Knowledge Base</h4>
+                            <div class="metric">
+                                <span class="metric-value" id="totalKnowledge">0</span>
+                                <span class="metric-label">Total Entries</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-value" id="activeKnowledge">0</span>
+                                <span class="metric-label">Active</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-value" id="mostUsedCategory">-</span>
+                                <span class="metric-label">Top Category</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- System Alerts -->
+        <div id="systemAlerts" class="system-alerts">
+            <!-- Alerts will be added here -->
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="/static/supervisor.js"></script>
+</body>
+</html>
